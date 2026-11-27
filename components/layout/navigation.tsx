@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Download, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { portfolio } from '@/config/portfolio'
 import { Brand } from '@/components/ui/primitives'
@@ -88,7 +89,7 @@ export function Navigation() {
         </div>
       </div>
       <div className="scroll-progress" aria-hidden ref={progress} />
-      <AnimatePresence>{mobile && <motion.nav initial={reduced ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -8 }} id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation">{nav.map(navLink)}{portfolio.resume && <a href={portfolio.resume} download>Download résumé</a>}</motion.nav>}</AnimatePresence>
+      <AnimatePresence>{mobile && <m.nav initial={reduced ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -8 }} id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation">{nav.map(navLink)}{portfolio.resume && <a href={portfolio.resume} download>Download résumé</a>}</m.nav>}</AnimatePresence>
     </header>
     <dialog ref={dialog} className="dialog command" aria-labelledby="search-heading" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} onClose={() => setQuery('')}>
       <div className="dialog-panel">

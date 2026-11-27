@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Blocks, Braces, CircuitBoard, Clapperboard, Database, FlaskConical, Search } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { type Project, projects } from '@/data/projects'
 import { External, SectionHeading } from '@/components/ui/primitives'
 import { SafeImage } from '@/components/ui/media'
@@ -16,19 +17,19 @@ const firstLayout = new Map([['hybrid-rag', 'wide'], ['sahayak-ai', 'narrow']])
 function ProjectCard({ project, size }: { project: Project; size?: string }) {
   const Icon = icons[project.slug as keyof typeof icons] ?? Database
   const reduced = useReducedMotion()
-  return <motion.article className={`project-card ${size ?? ''}`} initial={false} whileHover={reduced ? undefined : { y: -3 }} data-tint={project.tint}>
-    <Link className="project-image" href={`/projects/${project.slug}`} aria-label={`View ${project.title} case study`}>
+  return <m.article className={`project-card ${size ?? ''}`} initial={false} whileHover={reduced ? undefined : { y: -3 }} data-tint={project.tint}>
+    <Link className="project-image" href={`/projects/${project.slug}`} prefetch={false} aria-label={`View ${project.title} case study`}>
       {project.art ? <SafeImage src={project.art} alt="" fill sizes={size === 'wide' ? '(max-width: 700px) 92vw, 690px' : '(max-width: 700px) 92vw, 420px'} /> : <span className="project-fallback" aria-hidden><Icon size={59} strokeWidth={1.1} /></span>}
       <span className="project-category">{project.category}</span>
     </Link>
     <div className="project-card-content">
       <p className={`project-status ${project.status === 'Completed' ? 'completed' : ''}`}><span />{project.status}</p>
-      <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
+      <h3><Link href={`/projects/${project.slug}`} prefetch={false}>{project.title}</Link></h3>
       <p className="project-summary">{project.summary}</p>
       <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-      <div className="project-links"><Link href={`/projects/${project.slug}`} aria-label={`Case study: ${project.title}`}>Case study <ArrowRight size={15} aria-hidden /></Link>{project.demo && <External href={project.demo}>Live demo <ArrowUpRight size={14} aria-hidden /></External>}</div>
+      <div className="project-links"><Link href={`/projects/${project.slug}`} prefetch={false} aria-label={`Case study: ${project.title}`}>Case study <ArrowRight size={15} aria-hidden /></Link>{project.demo && <External href={project.demo}>Live demo <ArrowUpRight size={14} aria-hidden /></External>}</div>
     </div>
-  </motion.article>
+  </m.article>
 }
 
 export function Projects() {

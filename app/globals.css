@@ -13,7 +13,7 @@
   --good: #79dcc0;
   --header: #090b10eb;
   --header-height: 72px;
-  --heading: "Space Grotesk Variable", sans-serif;
+  --heading: var(--heading-face), sans-serif;
   --body: "Inter Variable", sans-serif;
   --mono: "JetBrains Mono Variable", monospace;
 }

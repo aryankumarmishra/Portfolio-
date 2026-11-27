@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Award, ArrowUpRight, Users } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { achievements } from '@/data/achievements'
 import { certificates } from '@/data/certificates'
 import { External, SectionHeading } from '@/components/ui/primitives'
@@ -19,7 +20,7 @@ export function Achievements({ standalone = false }: { standalone?: boolean }) {
   return <section className={`section shell ${standalone ? 'standalone-section' : ''}`} id="achievements">
     {!standalone && <SectionHeading label="Milestones" title="Achievements" icon={<Award size={16} aria-hidden />} />}
     {entries.length > 1 && <Filters items={['All', ...Array.from(new Set(entries.map(item => item.category)))]} selected={category} onSelect={setCategory} label="Filter achievements" />}
-    <div className="achievement-grid">{shown.map(item => <motion.article key={item.title} className="panel achievement-card" initial={false} whileHover={reduced ? undefined : { y: -2 }}>
+    <div className="achievement-grid">{shown.map(item => <m.article key={item.title} className="panel achievement-card" initial={false} whileHover={reduced ? undefined : { y: -2 }}>
       <div className="achievement-icon"><Users size={22} /></div>
       <div><p className="eyebrow">{item.category}{item.date ? ` / ${item.date}` : ''}</p><h3>{item.title}</h3>
         {item.organization && <p>{item.organization}</p>}
@@ -30,7 +31,7 @@ export function Achievements({ standalone = false }: { standalone?: boolean }) {
         {item.certificate && (item.certificate.startsWith('/') ? <a href={item.certificate} className="inline-link">Certificate</a> : <External href={item.certificate} className="inline-link">Certificate</External>)}
       </div>
       {item.photos && <Lightbox photos={item.photos} />}
-    </motion.article>)}</div>
+    </m.article>)}</div>
     {!standalone && entries.length > 1 && <Link className="inline-link" href="/achievements">All achievements</Link>}
   </section>
 }

@@ -4,6 +4,10 @@ A responsive portfolio with seven project case studies, a searchable project ind
 
 Built with Next.js App Router, strict TypeScript, React, Tailwind CSS, Motion, Lucide, MDX, Zod and React Hook Form. Optional integrations include Resend, Upstash Redis, Vercel Analytics and Vercel Speed Insights.
 
+![Desktop overview of the portfolio](docs/screenshots/desktop.webp)
+
+[Mobile screenshot](docs/screenshots/mobile.webp) · [Test and Lighthouse results](docs/verification.md)
+
 ## Run locally
 
 Use Node.js 24 LTS and npm.

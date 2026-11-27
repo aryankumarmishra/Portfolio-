@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, CircuitBoard, Download } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { SocialLinks } from '@/components/ui/primitives'
 import { SafeImage } from '@/components/ui/media'
 import { portfolio } from '@/config/portfolio'
@@ -82,7 +83,7 @@ export function Hero() {
           {portfolio.available && <p className="availability"><span />Open to opportunities</p>}
           <p className="hero-name">{portfolio.name}</p>
           <h1>{portfolio.tagline.split(/(?<=\.)\s+/).map((line, index) => <span className={index === 1 ? "accent-text" : undefined} key={line}>{line}</span>)}</h1>
-          <div className="hero-role"><span className="sr-only">{portfolio.title}</span><span aria-hidden className="role-prefix">&gt;_</span><span aria-hidden className="role-current"><AnimatePresence mode="wait" initial={false}><motion.span key={role} initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -5 }} transition={{ duration: 0.18 }}>{portfolio.roles[role]}</motion.span></AnimatePresence></span></div>
+          <div className="hero-role"><span className="sr-only">{portfolio.title}</span><span aria-hidden className="role-prefix">&gt;_</span><span aria-hidden className="role-current"><AnimatePresence mode="wait" initial={false}><m.span key={role} initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -5 }} transition={{ duration: 0.18 }}>{portfolio.roles[role]}</m.span></AnimatePresence></span></div>
           <p className="hero-description">{portfolio.intro}</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore My Work <ArrowRight size={17} /></a>
@@ -93,7 +94,7 @@ export function Hero() {
       </div>
       <div className="hero-visual">
         <div className="visual-art">
-          <SafeImage src={portfolio.portrait || '/images/projects/processor.webp'} alt={portfolio.portrait ? `Portrait of ${portfolio.name}` : ''} fill preload sizes="(max-width: 700px) 90vw, (max-width: 1100px) 48vw, 560px" className={portfolio.portrait ? 'portrait' : 'processor'} />
+          <SafeImage src={portfolio.portrait || '/images/projects/processor.webp'} alt={portfolio.portrait ? `Portrait of ${portfolio.name}` : ''} fill loading="eager" fetchPriority="high" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 48vw, 560px" className={portfolio.portrait ? 'portrait' : 'processor'} />
           {!portfolio.portrait && <NeuralField />}
         </div>
         <div className="visual-corner top-left" aria-hidden /><div className="visual-corner top-right" aria-hidden /><div className="visual-corner bottom-left" aria-hidden /><div className="visual-corner bottom-right" aria-hidden />

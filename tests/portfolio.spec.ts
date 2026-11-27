@@ -111,3 +111,18 @@ test('home and project detail have no automated WCAG A/AA violations', async ({ 
     expect(report.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) }))).toEqual([])
   }
 })
+
+test('skills filtering, back-to-top, and copying a case-study link work', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }))
+  await page.goto('/')
+  const skills = page.locator('#skills')
+  await skills.getByRole('button', { name: 'Development', exact: true }).click()
+  await expect(skills.getByRole('heading', { level: 3 })).toHaveText('Development')
+  await page.getByRole('link', { name: 'Back to top' }).click()
+  await expect(page).toHaveURL(/#top$/)
+  await page.goto('/projects/mini-search-engine')
+  await page.getByRole('button', { name: 'Share', exact: true }).click()
+  await expect(page.getByText('Link copied.')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url())
+})
