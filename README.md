@@ -13,8 +13,8 @@ Built with Next.js App Router, strict TypeScript, React, Tailwind CSS, Motion, L
 Use Node.js 24 LTS and npm.
 
 ```sh
-git clone https://github.com/aryankumarmishra/aryan-portfolio.git
-cd aryan-portfolio
+git clone https://github.com/aryankumarmishra/Portfolio-.git
+cd Portfolio-
 npm ci
 cp .env.example .env.local
 npm run dev
@@ -59,7 +59,7 @@ All five contact service settings must be available at build and runtime to show
 
 ## Deploy to Vercel
 
-1. Sign in to Vercel and import `aryankumarmishra/aryan-portfolio` under **Add New → Project**. Grant the Vercel GitHub App access to this repository if prompted.
+1. Sign in to Vercel and import `aryankumarmishra/Portfolio-` under **Add New → Project**. Grant the Vercel GitHub App access to this repository if prompted.
 2. Pick the Next.js preset, project root `./`, Node.js 24.x and project name `aryan-kumar-mishra` if available.
 3. Set any environment variables and deploy. Set `main` as the production branch in **Settings → Git**. Vercel will build pull request previews and deploy pushes to `main`.
 4. Enable Web Analytics and Speed Insights in the Vercel dashboard if desired.
