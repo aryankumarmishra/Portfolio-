@@ -11,7 +11,7 @@ export const portfolio = {
   email: '',
   social: { github: 'https://github.com/aryankumarmishra', linkedin: '', x: '' },
   githubUsername: 'aryankumarmishra',
-  portrait: '',
+  portrait: '/images/profile/portrait.jpg',
   resume: '',
   education: { degree: 'B.Tech in Computer Science and Engineering (AI/ML)', college: 'Rungta College of Engineering and Technology', graduation: 2028, coursework: [] as string[] },
   about: [

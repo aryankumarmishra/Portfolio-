@@ -81,7 +81,7 @@ GitHub Actions runs these checks on pushes and pull requests. Playwright covers 
 
 ## Missing assets and limitations
 
-- Awaiting a professional portrait, résumé PDF, public email, LinkedIn URL and X URL.
+- Awaiting a résumé PDF, public email, LinkedIn URL and X URL.
 - Awaiting eligible certificate files and event photographs, verification of HackMatrix 2026 participation or results, and approved articles.
 - Awaiting supplied project screenshots and video for the other projects, and data or evaluation evidence for any future implementation.
 - The GitHub dashboard shows recent public events and primary languages for up to 100 recent repositories. The public Events API does not provide a complete contribution calendar.

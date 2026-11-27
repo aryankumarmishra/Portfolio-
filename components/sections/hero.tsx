@@ -92,7 +92,7 @@ export function Hero() {
           <SocialLinks />
         </div>
       </div>
-      <div className="hero-visual">
+      <div className="hero-visual" data-portrait={Boolean(portfolio.portrait)}>
         <div className="visual-art">
           <SafeImage src={portfolio.portrait || '/images/projects/processor.webp'} alt={portfolio.portrait ? `Portrait of ${portfolio.name}` : ''} fill loading="eager" fetchPriority="high" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 48vw, 560px" className={portfolio.portrait ? 'portrait' : 'processor'} />
           {!portfolio.portrait && <NeuralField />}
